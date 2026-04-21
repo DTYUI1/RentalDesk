@@ -1,0 +1,159 @@
+<html lang="ru"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оборудование | Rental Desk</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <script src="https://code.iconify.design/3/3.1.1/iconify.min.js"></script>
+    <style>
+      /* Кастомный скроллбар для таблицы */
+      .custom-scrollbar::-webkit-scrollbar {
+        height: 6px;
+        width: 6px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+        margin: 8px; /* Отступы по краям скролла */
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background-color: #cbd5e1; /* slate-300 */
+        border-radius: 9999px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background-color: #94a3b8; /* slate-400 */
+      }
+    </style>
+  </head>
+  <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-sky-100 selection:text-sky-900 flex flex-col min-h-screen">
+    
+    <!-- Header Container -->
+    <div id="app-header"></div>
+
+    <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12 flex flex-col gap-8 lg:gap-10">
+      
+      <!-- Hero Section -->
+      <section class="flex flex-col items-start max-w-3xl">
+        <p class="text-sky-600 font-medium text-sm mb-3 flex items-center gap-2">
+          <iconify-icon icon="solar:server-square-linear" style="font-size: 1.25rem" stroke-width="1.5"></iconify-icon>
+          Справочник техники
+        </p>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-slate-900 mb-4">
+          Все позиции в одном реестре.
+        </h1>
+        <p class="text-base sm:text-lg text-slate-500 leading-relaxed">
+          Таблица показывает весь каталог оборудования с инвентарными номерами,
+          ценами и актуальным статусом. Справа можно сразу добавить новую позицию.
+        </p>
+      </section>
+
+      <!-- Main Grid Layout -->
+      <section class="grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] xl:grid-cols-[2fr_1fr] gap-6 lg:gap-8">
+        
+        <!-- Column 1: Catalog Table -->
+        <article class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 sm:p-8 flex flex-col gap-6 relative overflow-hidden">
+          <div class="relative z-10">
+            <h2 class="text-xl font-semibold tracking-tight text-slate-900 flex items-center gap-2">
+              <iconify-icon icon="solar:database-linear" class="text-sky-500" style="font-size: 1.5rem" stroke-width="1.5"></iconify-icon>
+              Каталог
+            </h2>
+            <p class="text-sm text-slate-500 mt-2 leading-relaxed">
+              Статусы цветом отделяют доступную, сданную и недоступную технику.
+            </p>
+          </div>
+
+          <!-- Added pb-2 for scrollbar breathing room, custom-scrollbar class, and styling for JS injected rows -->
+          <div class="w-full overflow-x-auto custom-scrollbar rounded-xl border border-slate-200 bg-slate-50/30 relative z-10 shadow-sm pb-1">
+            <table class="w-full text-left border-collapse whitespace-nowrap">
+              <thead>
+                <tr>
+                  <!-- Changed font-semibold to font-medium, adjusted padding px-5 py-4, ensured align-middle -->
+                  <th class="px-5 py-4 align-middle text-left text-xs font-medium uppercase tracking-wider text-slate-500 bg-slate-50/80 border-b border-slate-200 first:rounded-tl-xl">Название</th>
+                  <th class="px-5 py-4 align-middle text-left text-xs font-medium uppercase tracking-wider text-slate-500 bg-slate-50/80 border-b border-slate-200">Инв. номер</th>
+                  <th class="px-5 py-4 align-middle text-left text-xs font-medium uppercase tracking-wider text-slate-500 bg-slate-50/80 border-b border-slate-200">Цена / сутки</th>
+                  <th class="px-5 py-4 align-middle text-left text-xs font-medium uppercase tracking-wider text-slate-500 bg-slate-50/80 border-b border-slate-200">Цена / час</th>
+                  <th class="px-5 py-4 align-middle text-left text-xs font-medium uppercase tracking-wider text-slate-500 bg-slate-50/80 border-b border-slate-200">Статус</th>
+                  <th class="px-5 py-4 align-middle text-left text-xs font-medium uppercase tracking-wider text-slate-500 bg-slate-50/80 border-b border-slate-200">Описание</th>
+                  <th class="px-5 py-4 align-middle text-left text-xs font-medium uppercase tracking-wider text-slate-500 bg-slate-50/80 border-b border-slate-200 last:rounded-tr-xl">Действие</th>
+                </tr>
+              </thead>
+              <!-- Added classes to style dynamically injected td elements consistently -->
+              <tbody id="equipment-table-body" class="divide-y divide-slate-100 [&amp;>tr>td]:px-5 [&amp;>tr>td]:py-4 [&amp;>tr>td]:align-middle [&amp;>tr>td]:text-sm [&amp;>tr>td]:text-slate-700">
+                <tr>
+                  <td colspan="7">
+                    <div class="flex flex-col items-center justify-center py-16 gap-3 text-sm text-slate-400">
+                      <iconify-icon icon="solar:hourglass-line-linear" class="animate-pulse text-sky-400" style="font-size: 2rem" stroke-width="1.5"></iconify-icon>
+                      Загружаем оборудование...
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- Column 2: New Item Form -->
+        <article class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 sm:p-8 flex flex-col gap-6 relative overflow-hidden">
+          <!-- Subtle Glow Decoration -->
+          <div class="absolute top-0 right-0 -mr-16 -mt-16 w-32 h-32 rounded-full bg-sky-50 blur-3xl pointer-events-none"></div>
+
+          <div class="relative z-10">
+            <h2 class="text-xl font-semibold tracking-tight text-slate-900 flex items-center gap-2">
+              <iconify-icon icon="solar:add-circle-linear" class="text-sky-500" style="font-size: 1.5rem" stroke-width="1.5"></iconify-icon>
+              Новая позиция
+            </h2>
+            <p class="text-sm text-slate-500 mt-2 leading-relaxed">
+              Создание доступно прямо из MVP, без отдельной админ-панели.
+            </p>
+          </div>
+
+          <form id="equipment-create-form" class="flex flex-col gap-5 relative z-10">
+            <div class="flex flex-col gap-2">
+              <label class="text-sm font-medium text-slate-700" for="equipment-name">Название</label>
+              <input class="w-full bg-slate-50/50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 transition-all" id="equipment-name" name="name" type="text" required="">
+            </div>
+            
+            <div class="flex flex-col gap-2">
+              <label class="text-sm font-medium text-slate-700" for="equipment-inventory">Инвентарный номер</label>
+              <input class="w-full bg-slate-50/50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 transition-all font-mono" id="equipment-inventory" name="inventory_no" type="text" required="">
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div class="flex flex-col gap-2">
+                <label class="text-sm font-medium text-slate-700" for="equipment-day">Цена за сутки</label>
+                <div class="relative">
+                  <input class="w-full bg-slate-50/50 border border-slate-300 rounded-xl pl-4 pr-10 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 transition-all" id="equipment-day" name="price_per_day" type="number" min="0" step="0.01" required="">
+                  <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none text-slate-400 text-sm font-medium">₽</div>
+                </div>
+              </div>
+              <div class="flex flex-col gap-2">
+                <label class="text-sm font-medium text-slate-700" for="equipment-hour">Цена за час</label>
+                <div class="relative">
+                  <input class="w-full bg-slate-50/50 border border-slate-300 rounded-xl pl-4 pr-10 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 transition-all" id="equipment-hour" name="price_per_hour" type="number" min="0" step="0.01" required="">
+                  <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none text-slate-400 text-sm font-medium">₽</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <label class="text-sm font-medium text-slate-700" for="equipment-description">Описание</label>
+              <textarea class="w-full bg-slate-50/50 border border-slate-300 rounded-xl px-4 py-3 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 transition-all min-h-[120px] resize-y" id="equipment-description" name="description"></textarea>
+            </div>
+
+            <button class="mt-2 w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-medium rounded-xl bg-sky-600 text-white hover:bg-sky-700 focus:outline-none focus:ring-2 focus:ring-sky-500/50 transition-all shadow-sm shadow-sky-600/20" type="submit">
+              <iconify-icon icon="solar:diskette-linear" style="font-size: 1.25rem" stroke-width="1.5"></iconify-icon>
+              Добавить в каталог
+            </button>
+          </form>
+        </article>
+
+      </section>
+    </main>
+
+    <script src="/js/utils.js"></script>
+    <script src="/js/header-component.js"></script>
+    <script src="/js/header.js"></script>
+    <script src="/js/equipment.js"></script>
+  
+</body></html>

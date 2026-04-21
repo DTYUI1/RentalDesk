@@ -7,145 +7,272 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
     <script src="https://code.iconify.design/3/3.1.1/iconify.min.js"></script>
     <link rel="stylesheet" href="/css/style.css" />
   </head>
-  <body>
+  <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-sky-100 selection:text-sky-900 flex flex-col min-h-screen">
+
     <div id="app-header"></div>
 
-    <main class="app-shell">
-      <section class="page-hero">
-        <p class="hero-kicker">Новая аренда</p>
-        <h1 class="hero-title">Клиент, техника, срок, договор.</h1>
-        <p class="hero-description">
+    <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12 flex flex-col gap-8 lg:gap-10">
+
+      <!-- Hero -->
+      <section class="flex flex-col items-start max-w-3xl">
+        <p class="text-sky-600 font-medium text-sm mb-3 flex items-center gap-2">
+          <iconify-icon icon="solar:add-circle-linear" style="font-size: 1.25rem" stroke-width="1.5"></iconify-icon>
+          Новая аренда
+        </p>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-slate-900 mb-4">
+          Клиент, техника, срок, договор.
+        </h1>
+        <p class="text-base sm:text-lg text-slate-500 leading-relaxed">
           Основной кассовый поток: найти клиента по паспорту или зарегистрировать
           нового, выбрать доступное оборудование, проверить расчёт и оформить заказ.
         </p>
       </section>
 
-      <section class="dashboard-grid two">
-        <article class="card-panel stack">
-          <div>
-            <h2 class="section-title">1. Клиент</h2>
-            <p class="section-caption">Поиск по номеру паспорта. Если клиента нет, форма регистрации раскроется ниже.</p>
+      <!-- Grid: Client + Equipment -->
+      <section class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+
+        <!-- Column 1: Client -->
+        <article class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 sm:p-8 flex flex-col gap-8 relative overflow-hidden">
+          <div class="absolute top-0 right-0 -mr-16 -mt-16 w-32 h-32 rounded-full bg-sky-50 blur-3xl pointer-events-none"></div>
+
+          <div class="relative z-10">
+            <h2 class="text-xl font-semibold tracking-tight text-slate-900 flex items-center gap-2">
+              <iconify-icon icon="solar:users-group-two-rounded-linear" class="text-sky-500" style="font-size: 1.5rem" stroke-width="1.5"></iconify-icon>
+              1. Клиент
+            </h2>
+            <p class="text-sm text-slate-500 mt-2 leading-relaxed">
+              Поиск по номеру паспорта. Если клиента нет, форма регистрации раскроется ниже.
+            </p>
           </div>
 
-          <form id="passport-search-form" class="stack-sm">
-            <div>
-              <label class="field-label" for="passport-input">Номер паспорта</label>
-              <input class="input-shell" id="passport-input" type="text" placeholder="Например: 4510123456" required />
+          <form id="passport-search-form" class="flex flex-col gap-4 relative z-10">
+            <div class="flex flex-col gap-2">
+              <label class="text-sm font-medium text-slate-700" for="passport-input">Номер паспорта</label>
+              <div class="relative">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                  <iconify-icon icon="solar:card-search-linear" style="font-size: 1.25rem" stroke-width="1.5"></iconify-icon>
+                </div>
+                <input
+                  class="w-full bg-slate-50/50 border border-slate-300 rounded-xl pl-10 pr-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 transition-all"
+                  id="passport-input" type="text" placeholder="Например: 4510 123456" required />
+              </div>
             </div>
-            <button class="btn btn-secondary" type="submit">Найти клиента</button>
+            <button
+              class="self-start inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium rounded-xl bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-200 transition-all shadow-sm"
+              type="submit">
+              <iconify-icon icon="solar:magnifer-linear" style="font-size: 1.25rem" stroke-width="1.5"></iconify-icon>
+              Найти клиента
+            </button>
           </form>
 
-          <div id="client-panel" class="stack-sm">
-            <div id="client-empty" class="muted-box">Клиент пока не выбран.</div>
+          <div id="client-panel" class="relative z-10">
+            <div id="client-empty" class="bg-slate-50 border border-slate-100 rounded-xl p-4 text-sm text-slate-500 flex items-start gap-3">
+              <iconify-icon icon="solar:info-circle-linear" class="mt-0.5 text-slate-400 shrink-0" style="font-size: 1.25rem" stroke-width="1.5"></iconify-icon>
+              <span>Клиент пока не выбран. Введите номер паспорта для поиска.</span>
+            </div>
             <div id="client-card"></div>
           </div>
 
-          <div id="client-register-wrap" class="hidden">
+          <!-- Registration form (hidden by default) -->
+          <div id="client-register-wrap" class="hidden flex flex-col gap-6 pt-6 border-t border-slate-100 relative z-10">
             <div>
-              <h3 class="section-title" style="font-size: 18px">Регистрация нового клиента</h3>
-              <p class="section-caption">Сохраните карточку клиента и продолжайте оформление без перезагрузки.</p>
+              <h3 class="text-lg font-semibold tracking-tight text-slate-900">Регистрация нового клиента</h3>
+              <p class="text-sm text-slate-500 mt-1">Сохраните карточку клиента и продолжайте оформление без перезагрузки.</p>
             </div>
 
-            <form id="client-register-form" class="stack-sm">
-              <div>
-                <label class="field-label" for="register-passport">Паспорт</label>
-                <input class="input-shell" id="register-passport" name="passport_no" type="text" required />
+            <form id="client-register-form" class="flex flex-col gap-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div class="flex flex-col gap-2">
+                  <label class="text-sm font-medium text-slate-700" for="register-passport">Паспорт</label>
+                  <input class="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 transition-all"
+                    id="register-passport" name="passport_no" type="text" required />
+                </div>
+                <div class="flex flex-col gap-2">
+                  <label class="text-sm font-medium text-slate-700" for="register-phone">Телефон</label>
+                  <input class="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 transition-all"
+                    id="register-phone" name="phone" type="text" />
+                </div>
               </div>
-              <div>
-                <label class="field-label" for="register-full-name">ФИО</label>
-                <input class="input-shell" id="register-full-name" name="full_name" type="text" required />
+              <div class="flex flex-col gap-2">
+                <label class="text-sm font-medium text-slate-700" for="register-full-name">ФИО</label>
+                <input class="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 transition-all"
+                  id="register-full-name" name="full_name" type="text" required />
               </div>
-              <div>
-                <label class="field-label" for="register-phone">Телефон</label>
-                <input class="input-shell" id="register-phone" name="phone" type="text" />
+              <div class="flex flex-col gap-2">
+                <label class="text-sm font-medium text-slate-700" for="register-address">Адрес</label>
+                <textarea class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 transition-all min-h-[100px] resize-y"
+                  id="register-address" name="address"></textarea>
               </div>
-              <div>
-                <label class="field-label" for="register-address">Адрес</label>
-                <textarea class="textarea-shell" id="register-address" name="address"></textarea>
-              </div>
-              <button class="btn btn-primary" type="submit">Сохранить клиента</button>
+              <button
+                class="mt-2 w-full sm:w-auto self-start inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium rounded-xl bg-sky-600 text-white hover:bg-sky-700 focus:outline-none focus:ring-2 focus:ring-sky-500/50 transition-all shadow-sm shadow-sky-600/20"
+                type="submit">
+                <iconify-icon icon="solar:diskette-linear" style="font-size: 1.25rem" stroke-width="1.5"></iconify-icon>
+                Сохранить клиента
+              </button>
             </form>
           </div>
         </article>
 
-        <article class="card-panel stack">
-          <div>
-            <h2 class="section-title">2. Оборудование и расчёт</h2>
-            <p class="section-caption">В список попадают только позиции со статусом «в наличии».</p>
+        <!-- Column 2: Equipment & calculation -->
+        <article class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 sm:p-8 flex flex-col gap-8 relative overflow-hidden">
+          <div class="relative z-10">
+            <h2 class="text-xl font-semibold tracking-tight text-slate-900 flex items-center gap-2">
+              <iconify-icon icon="solar:box-minimalistic-linear" class="text-sky-500" style="font-size: 1.5rem" stroke-width="1.5"></iconify-icon>
+              2. Оборудование и расчёт
+            </h2>
+            <p class="text-sm text-slate-500 mt-2 leading-relaxed">
+              В список попадают только позиции со статусом «в наличии».
+            </p>
           </div>
 
-          <form id="order-create-form" class="stack">
-            <div>
-              <label class="field-label" for="equipment-select">Оборудование</label>
-              <select class="select-shell" id="equipment-select"></select>
+          <form id="order-create-form" class="flex flex-col gap-6 relative z-10">
+            <div class="flex flex-col gap-2">
+              <label class="text-sm font-medium text-slate-700" for="equipment-select">Оборудование</label>
+              <div class="relative">
+                <select class="w-full bg-slate-50/50 border border-slate-300 rounded-xl pl-4 pr-10 py-2.5 text-sm text-slate-900 appearance-none focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 transition-all cursor-pointer"
+                  id="equipment-select">
+                  <option value="" disabled selected>Выберите позицию...</option>
+                </select>
+                <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-slate-400">
+                  <iconify-icon icon="solar:alt-arrow-down-linear" style="font-size: 1.25rem" stroke-width="1.5"></iconify-icon>
+                </div>
+              </div>
             </div>
 
-            <div id="equipment-info" class="stack-sm">
-              <div class="muted-box">Выберите позицию из доступного оборудования.</div>
+            <div id="equipment-info">
+              <div class="bg-sky-50/50 border border-sky-100/50 rounded-xl p-4 text-sm text-sky-800 flex items-start gap-3">
+                <iconify-icon icon="solar:lightbulb-linear" class="mt-0.5 text-sky-500 shrink-0" style="font-size: 1.25rem" stroke-width="1.5"></iconify-icon>
+                <span>Выберите позицию из доступного оборудования, чтобы увидеть базовые тарифы.</span>
+              </div>
             </div>
 
-            <div class="stack-sm">
-              <span class="field-label">Единица аренды</span>
-              <div class="chip-group">
-                <label class="chip-button is-active">
-                  <input type="radio" name="rental_unit" value="day" checked hidden />
-                  Сутки
+            <div class="flex flex-col gap-3 pt-2">
+              <span class="text-sm font-medium text-slate-700">Единица аренды</span>
+              <div class="flex flex-wrap gap-3">
+                <label class="relative cursor-pointer">
+                  <input type="radio" name="rental_unit" value="day" class="peer sr-only" checked />
+                  <span class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 peer-checked:bg-sky-50 peer-checked:border-sky-500 peer-checked:text-sky-700 transition-all select-none">
+                    <iconify-icon icon="solar:calendar-linear" style="font-size: 1.25rem" stroke-width="1.5"></iconify-icon>
+                    Сутки
+                  </span>
                 </label>
-                <label class="chip-button">
-                  <input type="radio" name="rental_unit" value="hour" hidden />
-                  Часы
+                <label class="relative cursor-pointer">
+                  <input type="radio" name="rental_unit" value="hour" class="peer sr-only" />
+                  <span class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 peer-checked:bg-sky-50 peer-checked:border-sky-500 peer-checked:text-sky-700 transition-all select-none">
+                    <iconify-icon icon="solar:clock-circle-linear" style="font-size: 1.25rem" stroke-width="1.5"></iconify-icon>
+                    Часы
+                  </span>
                 </label>
               </div>
             </div>
 
-            <div>
-              <label class="field-label" for="rental-duration">Количество</label>
-              <input class="input-shell" id="rental-duration" type="number" min="1" step="1" placeholder="Введите срок аренды" />
+            <div class="flex flex-col gap-2">
+              <label class="text-sm font-medium text-slate-700" for="rental-duration">Количество времени</label>
+              <div class="relative w-full sm:w-1/2">
+                <input
+                  class="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 transition-all"
+                  id="rental-duration" type="number" min="1" step="1" placeholder="Например: 2" />
+              </div>
             </div>
 
-            <div id="cost-preview">
-              <div class="muted-box">Укажите оборудование и положительный срок аренды, чтобы увидеть расчёт.</div>
+            <div id="cost-preview" class="pt-4 border-t border-slate-100">
+              <div class="flex justify-between items-end">
+                <div class="text-sm text-slate-500">Предварительный итог:</div>
+                <div class="text-2xl font-semibold tracking-tight text-slate-300">0 ₽</div>
+              </div>
             </div>
 
-            <button class="btn btn-primary" type="submit">Оформить заказ</button>
+            <button
+              class="mt-4 w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-medium rounded-xl bg-sky-600 text-white hover:bg-sky-700 focus:outline-none focus:ring-2 focus:ring-sky-500/50 transition-all shadow-sm shadow-sky-600/20"
+              type="submit">
+              Оформить заказ
+              <iconify-icon icon="solar:arrow-right-linear" style="font-size: 1.25rem" stroke-width="1.5"></iconify-icon>
+            </button>
           </form>
         </article>
+
       </section>
 
-      <section class="dashboard-grid two" style="margin-top: 20px">
-        <article class="card-panel stack">
-          <div>
-            <h2 class="section-title">3. Результат оформления</h2>
-            <p class="section-caption">После сохранения здесь появится номер заказа и итог с backend.</p>
+      <!-- Grid: Result + Checklist -->
+      <section class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+
+        <!-- Column 3: Order result -->
+        <article class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 sm:p-8 flex flex-col gap-6 relative overflow-hidden">
+          <div class="relative z-10">
+            <h2 class="text-xl font-semibold tracking-tight text-slate-900 flex items-center gap-2">
+              <iconify-icon icon="solar:document-text-linear" class="text-sky-500" style="font-size: 1.5rem" stroke-width="1.5"></iconify-icon>
+              3. Результат оформления
+            </h2>
+            <p class="text-sm text-slate-500 mt-2 leading-relaxed">
+              После сохранения здесь появится номер заказа и итог с сервера.
+            </p>
           </div>
 
-          <div id="order-result">
-            <div class="muted-box">После оформления здесь появится номер заказа и ссылка на договор.</div>
+          <div id="order-result" class="flex-1 flex flex-col justify-center relative z-10">
+            <div class="bg-slate-50 border border-slate-100 border-dashed rounded-2xl p-8 text-center flex flex-col items-center gap-3">
+              <iconify-icon icon="solar:inbox-linear" class="text-slate-300" style="font-size: 2.5rem" stroke-width="1.5"></iconify-icon>
+              <span class="text-sm text-slate-500 max-w-xs">Ожидание данных... После оформления здесь появится номер заказа и ссылка на договор.</span>
+            </div>
           </div>
 
-          <button class="btn btn-secondary hidden" id="open-contract-button" type="button">Открыть договор</button>
+          <button
+            class="hidden w-full sm:w-auto self-start inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium rounded-xl bg-white border border-sky-200 text-sky-700 hover:bg-sky-50 focus:outline-none focus:ring-2 focus:ring-sky-500/20 transition-all shadow-sm relative z-10"
+            id="open-contract-button" type="button">
+            <iconify-icon icon="solar:printer-linear" style="font-size: 1.25rem" stroke-width="1.5"></iconify-icon>
+            Открыть договор
+          </button>
         </article>
 
-        <article class="card-panel stack">
-          <div>
-            <h2 class="section-title">Что проверять перед сохранением</h2>
-            <p class="section-caption">Фронт считает стоимость для preview, но окончательная сумма приходит только из сервера.</p>
+        <!-- Column 4: Checklist -->
+        <article class="bg-gradient-to-br from-sky-900 to-slate-900 rounded-2xl border border-sky-800 shadow-md p-6 sm:p-8 flex flex-col gap-6 text-white relative overflow-hidden">
+          <div class="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-white via-transparent to-transparent pointer-events-none"></div>
+
+          <div class="relative z-10">
+            <h2 class="text-xl font-semibold tracking-tight text-white flex items-center gap-2">
+              <iconify-icon icon="solar:checklist-minimalistic-linear" class="text-sky-400" style="font-size: 1.5rem" stroke-width="1.5"></iconify-icon>
+              Что проверять перед сохранением
+            </h2>
+            <p class="text-sm text-sky-200/80 mt-2 leading-relaxed">
+              Фронтенд считает стоимость для превью, но окончательная сумма формируется только на сервере.
+            </p>
           </div>
 
-          <div class="info-card">
-            <div class="info-line"><span>Клиент</span><strong>Найден или зарегистрирован</strong></div>
-            <div class="info-line"><span>Оборудование</span><strong>Только из доступного списка</strong></div>
-            <div class="info-line"><span>Срок аренды</span><strong>Положительное целое число</strong></div>
-            <div class="info-line"><span>Договор</span><strong>Открывается серверным HTML</strong></div>
+          <div class="flex flex-col gap-4 relative z-10 mt-2">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 pb-3 border-b border-sky-800/50 text-sm">
+              <span class="text-sky-300 flex items-center gap-2">
+                <iconify-icon icon="solar:user-check-linear" style="font-size: 1.25rem" stroke-width="1.5"></iconify-icon>
+                Клиент
+              </span>
+              <strong class="font-medium text-white">Найден или зарегистрирован</strong>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 pb-3 border-b border-sky-800/50 text-sm">
+              <span class="text-sky-300 flex items-center gap-2">
+                <iconify-icon icon="solar:box-minimalistic-linear" style="font-size: 1.25rem" stroke-width="1.5"></iconify-icon>
+                Оборудование
+              </span>
+              <strong class="font-medium text-white">Только из доступного списка</strong>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 pb-3 border-b border-sky-800/50 text-sm">
+              <span class="text-sky-300 flex items-center gap-2">
+                <iconify-icon icon="solar:hourglass-linear" style="font-size: 1.25rem" stroke-width="1.5"></iconify-icon>
+                Срок аренды
+              </span>
+              <strong class="font-medium text-white">Положительное целое число</strong>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 text-sm">
+              <span class="text-sky-300 flex items-center gap-2">
+                <iconify-icon icon="solar:document-add-linear" style="font-size: 1.25rem" stroke-width="1.5"></iconify-icon>
+                Договор
+              </span>
+              <strong class="font-medium text-white">Генерируется на сервере</strong>
+            </div>
           </div>
         </article>
+
       </section>
     </main>
 
@@ -153,14 +280,5 @@
     <script src="/js/header-component.js"></script>
     <script src="/js/header.js"></script>
     <script src="/js/order-form.js"></script>
-    <script>
-      document.addEventListener("change", function (event) {
-        if (event.target.matches('input[name="rental_unit"]')) {
-          document.querySelectorAll(".chip-button").forEach(function (chip) {
-            chip.classList.toggle("is-active", chip.contains(event.target));
-          });
-        }
-      });
-    </script>
   </body>
 </html>

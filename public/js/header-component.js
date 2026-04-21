@@ -20,53 +20,45 @@
     }
 
     var currentPath = normalizePath(window.location.pathname);
+
     var navMarkup = navItems
       .map(function (item) {
-        var activeClass = currentPath === item.href ? "is-active" : "";
+        var isActive = currentPath === item.href;
         return (
-          '<a class="nav-link ' +
-          activeClass +
-          '" href="' +
-          item.href +
-          '">' +
-          '<span class="iconify" data-icon="' +
-          item.icon +
-          '"></span>' +
-          "<span>" +
-          item.label +
-          "</span>" +
+          '<a class="nav-link' + (isActive ? " is-active" : "") + '" href="' + item.href + '">' +
+          '<span class="iconify" data-icon="' + item.icon + '"></span>' +
+          "<span>" + item.label + "</span>" +
           "</a>"
         );
       })
       .join("");
 
     host.innerHTML =
-      '<div class="app-shell">' +
-      '<div class="topbar glass-panel">' +
-      '<div class="topbar-inner">' +
-      '<div class="brand-lockup">' +
-      '<div class="brand-mark"><span class="iconify" data-icon="solar:case-round-linear"></span></div>' +
-      "<div>" +
-      '<p class="brand-title">Rental Desk</p>' +
-      '<p class="brand-subtitle">MVP для оформления и возврата оборудования</p>' +
-      "</div>" +
-      "</div>" +
-      '<nav class="nav-links" aria-label="Основная навигация">' +
-      navMarkup +
-      "</nav>" +
-      '<div class="split-actions">' +
-      '<div class="employee-badge">' +
-      '<span class="employee-name" id="employee-name">Загрузка профиля...</span>' +
-      '<span class="employee-code" id="employee-code">Проверка сессии</span>' +
-      "</div>" +
-      '<button type="button" class="btn btn-secondary" id="logout-button">' +
-      '<span class="iconify" data-icon="solar:logout-2-linear"></span>' +
-      "<span>Выйти</span>" +
-      "</button>" +
-      "</div>" +
-      "</div>" +
-      "</div>" +
-      "</div>";
+      '<header class="app-header-bar">' +
+        '<div class="app-header-inner">' +
+
+          '<div class="app-header-brand">' +
+            '<div class="app-header-logo">RD</div>' +
+            '<span class="app-header-title">Rental Desk</span>' +
+          '</div>' +
+
+          '<nav class="nav-links" aria-label="Основная навигация">' +
+            navMarkup +
+          '</nav>' +
+
+          '<div class="app-header-actions">' +
+            '<div class="employee-badge">' +
+              '<span class="employee-name" id="employee-name">Загрузка...</span>' +
+              '<span class="employee-code" id="employee-code">Проверка сессии</span>' +
+            '</div>' +
+            '<button type="button" class="btn btn-secondary app-header-logout" id="logout-button">' +
+              '<span class="iconify" data-icon="solar:logout-2-linear"></span>' +
+              '<span>Выйти</span>' +
+            '</button>' +
+          '</div>' +
+
+        '</div>' +
+      '</header>';
   }
 
   window.renderHeader = renderHeader;

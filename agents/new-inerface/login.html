@@ -1,0 +1,136 @@
+<html lang="ru"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход | Rental Desk</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <script src="https://code.iconify.design/3/3.1.1/iconify.min.js"></script>
+    <style>
+      .jelly-wrapper {
+        display: inline-block;
+      }
+      .jelly-wrapper:hover .jelly-bounce-layer {
+        animation: jelly-bounce 0.9s cubic-bezier(0.25, 0.1, 0.25, 1) both;
+      }
+      .jelly-morph-layer {
+        animation: jelly-morph 8s ease-in-out infinite;
+      }
+      
+      @keyframes jelly-morph {
+        0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+        50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+      }
+      
+      @keyframes jelly-bounce {
+        0% { transform: scale(1, 1); }
+        30% { transform: scale(1.25, 0.75); }
+        40% { transform: scale(0.75, 1.25); }
+        50% { transform: scale(1.15, 0.85); }
+        65% { transform: scale(0.95, 1.05); }
+        75% { transform: scale(1.05, 0.95); }
+        100% { transform: scale(1, 1); }
+      }
+    </style>
+  </head>
+  <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-sky-100 selection:text-sky-900 flex flex-col min-h-screen justify-center">
+    
+    <main class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20 flex flex-col lg:flex-row gap-12 lg:gap-20 items-center">
+      
+      <!-- Секция с информацией (Story) -->
+      <section class="flex-1 flex flex-col items-start w-full max-w-2xl lg:max-w-none">
+        <p class="text-sky-600 font-medium text-sm mb-4 flex items-center gap-2">
+          <iconify-icon icon="solar:laptop-minimalistic-linear" class="text-xl" stroke-width="1.5"></iconify-icon>
+          Рабочее место сотрудника
+        </p>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-slate-900 mb-6">
+          Оформление аренды без лишних экранов.
+        </h1>
+        <p class="text-base sm:text-lg text-slate-500 leading-relaxed mb-10 lg:mb-12">
+          Полноценный интерфейс для пункта проката: вход в смену, быстрый поиск клиента,
+          расчёт стоимости, оформление заказа и возврат оборудования по номеру.
+        </p>
+
+        <div class="flex flex-col gap-8">
+          <div class="flex items-start gap-4">
+            
+            <div class="flex flex-col gap-1.5 mt-0.5">
+              <div class="text-base font-medium text-slate-900">Безопасная сессия</div>
+              <p class="text-sm text-slate-500 leading-relaxed">Авторизация и права доступа надежно управляются сервером, исключая ошибки ручного ввода.</p>
+            </div>
+          </div>
+          
+          <div class="flex items-start gap-4">
+            
+            <div class="flex flex-col gap-1.5 mt-0.5">
+              <div class="text-base font-medium text-slate-900">Автоматизация документов</div>
+              <p class="text-sm text-slate-500 leading-relaxed">После оформления заказа система автоматически формирует и открывает готовую печатную версию договора.</p>
+            </div>
+          </div>
+          
+          <div class="flex items-start gap-4">
+            
+            <div class="flex flex-col gap-1.5 mt-0.5">
+              <div class="text-base font-medium text-slate-900">Умный поиск</div>
+              <p class="text-sm text-slate-500 leading-relaxed">Поиск оптимизирован для мгновенной работы как со стандартной клавиатурой, так и со сканерами штрих-кодов.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Панель входа (Form) -->
+      <section class="w-full max-w-md lg:w-[440px] flex-shrink-0 relative">
+        
+        <!-- Желейный объект -->
+        <div class="jelly-wrapper absolute -top-12 -right-6 lg:-right-12 w-28 h-28 lg:w-32 lg:h-32 cursor-pointer z-20">
+          <div class="jelly-bounce-layer w-full h-full">
+            <div class="jelly-morph-layer w-full h-full bg-gradient-to-br from-sky-400 to-indigo-500 shadow-xl shadow-sky-500/30 border border-white/30 backdrop-blur-sm"></div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 sm:p-8 flex flex-col gap-6 relative overflow-hidden z-10">
+          
+          <div class="absolute top-0 right-0 -mr-16 -mt-16 w-32 h-32 rounded-full bg-sky-50 blur-3xl pointer-events-none"></div>
+
+          <div class="relative z-10">
+            <div class="font-semibold tracking-tighter text-slate-900 flex items-center gap-2.5 mb-6">
+              <div class="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center shadow-sm">
+                <span class="text-sm tracking-tight">RD</span>
+              </div>
+              <span class="text-lg">Rental Desk</span>
+            </div>
+            <h2 class="text-2xl font-semibold tracking-tight text-slate-900 mb-2">
+              Вход в систему
+            </h2>
+            <p class="text-sm text-slate-500 leading-relaxed">
+              Используйте персональные корпоративные учётные данные сотрудника для доступа к рабочему месту.
+            </p>
+          </div>
+
+          <form id="login-form" class="flex flex-col gap-5 relative z-10">
+            <div class="flex flex-col gap-2">
+              <label class="text-sm font-medium text-slate-700" for="username">Логин</label>
+              <input class="w-full bg-slate-50/50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 transition-all" id="username" name="username" type="text" autocomplete="username" required="">
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <label class="text-sm font-medium text-slate-700" for="password">Пароль</label>
+              <input class="w-full bg-slate-50/50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 transition-all" id="password" name="password" type="password" autocomplete="current-password" required="">
+            </div>
+
+            <button class="mt-2 w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-medium rounded-xl bg-sky-600 text-white hover:bg-sky-700 focus:outline-none focus:ring-2 focus:ring-sky-500/50 transition-all shadow-sm shadow-sky-600/20" type="submit">
+              Открыть смену
+              <iconify-icon icon="solar:arrow-right-linear" class="text-lg" stroke-width="1.5"></iconify-icon>
+            </button>
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+    <script src="/js/utils.js"></script>
+    <script src="/js/auth.js"></script>
+  
+
+</body></html>

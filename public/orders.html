@@ -7,42 +7,59 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <script src="https://code.iconify.design/3/3.1.1/iconify.min.js"></script>
     <link rel="stylesheet" href="/css/style.css" />
   </head>
-  <body>
+  <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-sky-100 selection:text-sky-900 flex flex-col min-h-screen">
+
     <div id="app-header"></div>
 
-    <main class="app-shell">
-      <section class="page-hero">
-        <p class="hero-kicker">Лента заказов</p>
-        <h1 class="hero-title">Активные аренды и завершённые возвраты.</h1>
-        <p class="hero-description">
+    <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12 flex flex-col gap-8 lg:gap-10">
+
+      <!-- Hero -->
+      <section class="flex flex-col items-start max-w-3xl">
+        <p class="text-sky-600 font-medium text-sm mb-3 flex items-center gap-2">
+          <iconify-icon icon="solar:checklist-minimalistic-linear" style="font-size: 1.25rem" stroke-width="1.5"></iconify-icon>
+          Лента заказов
+        </p>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-slate-900 mb-4">
+          Активные аренды и завершённые возвраты.
+        </h1>
+        <p class="text-base sm:text-lg text-slate-500 leading-relaxed">
           Страница под кассовый сценарий: быстро проверить заказ, открыть договор
           и оформить возврат без полной перезагрузки интерфейса.
         </p>
       </section>
 
-      <section class="card-panel stack">
-        <div class="toolbar">
+      <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 sm:p-8 flex flex-col gap-8 relative overflow-hidden">
+        <div class="absolute top-0 right-0 -mr-16 -mt-16 w-32 h-32 rounded-full bg-sky-50 blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6 border-b border-slate-100 pb-6">
           <div>
-            <h2 class="section-title">Список заказов</h2>
-            <p class="section-caption">Фронтенд использует новый безопасный список без паспортных данных.</p>
+            <h2 class="text-xl font-semibold tracking-tight text-slate-900 flex items-center gap-2">
+              <iconify-icon icon="solar:clipboard-list-linear" class="text-sky-500" style="font-size: 1.5rem" stroke-width="1.5"></iconify-icon>
+              Список заказов
+            </h2>
+            <p class="text-sm text-slate-500 mt-2 leading-relaxed">
+              Фронтенд использует безопасный список без паспортных данных.
+            </p>
           </div>
-          <div class="chip-group">
-            <button class="chip-button is-active" data-order-filter="active" type="button">Активные</button>
-            <button class="chip-button" data-order-filter="all" type="button">Все</button>
+
+          <!-- Filter segmented control -->
+          <div class="flex items-center p-1 bg-slate-100/80 rounded-xl border border-slate-200/50 w-full sm:w-auto self-start sm:self-auto">
+            <button class="flex-1 sm:flex-none px-5 py-2 text-sm font-medium rounded-lg transition-all focus:outline-none focus:ring-2 focus:ring-sky-500/50"
+              data-order-filter="active" type="button">Активные</button>
+            <button class="flex-1 sm:flex-none px-5 py-2 text-sm font-medium rounded-lg transition-all focus:outline-none focus:ring-2 focus:ring-sky-500/50"
+              data-order-filter="all" type="button">Все</button>
           </div>
         </div>
 
-        <div id="orders-list" class="order-list">
+        <div id="orders-list" class="relative z-10 flex flex-col gap-4 min-h-[300px]">
           <div class="loading-state">Загружаем заказы</div>
         </div>
       </section>
+
     </main>
 
     <script src="/js/utils.js"></script>
