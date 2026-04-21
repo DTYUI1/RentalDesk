@@ -1,5 +1,7 @@
 (function () {
   var utils = window.AppUtils;
+
+  // === State ===
   var state = {
     currentClient: null,
     equipment: [],
@@ -17,6 +19,8 @@
     nodes.clientEmpty = document.getElementById("client-empty");
     nodes.clientRegisterWrap = document.getElementById("client-register-wrap");
     nodes.clientRegisterForm = document.getElementById("client-register-form");
+    nodes.registerFullName = document.getElementById("register-full-name");
+    nodes.registerPassport = document.getElementById("register-passport");
     nodes.equipmentSelect = document.getElementById("equipment-select");
     nodes.equipmentInfo = document.getElementById("equipment-info");
     nodes.rentalUnitInputs = document.querySelectorAll('input[name="rental_unit"]');
@@ -27,33 +31,51 @@
     nodes.openContractButton = document.getElementById("open-contract-button");
   }
 
-  async function loadEquipment() {
-    state.equipment = await utils.apiRequest("/api/v1/equipment?status=available");
-    renderEquipmentOptions();
-    updateSelectedEquipment();
-    renderPreview();
+  // === API ===
+  async function fetchAvailableEquipment() {
+    return utils.apiRequest("/api/v1/equipment?status=available");
+  }
+
+  async function findClientByPassport(passport) {
+    return utils.apiRequest("/api/v1/clients?passport=" + encodeURIComponent(passport));
+  }
+
+  async function registerClient(payload) {
+    return utils.apiRequest("/api/v1/clients", { method: "POST", body: payload });
+  }
+
+  async function createOrder(payload) {
+    return utils.apiRequest("/api/v1/orders", { method: "POST", body: payload });
+  }
+
+  // === UI ===
+  function buildEquipmentOption(item) {
+    var option = document.createElement("option");
+    option.value = String(item.id);
+    option.textContent =
+      item.name +
+      " • " +
+      item.inventory_no +
+      " • " +
+      utils.formatCurrency(item.price_per_day) +
+      "/сутки";
+    return option;
   }
 
   function renderEquipmentOptions() {
     var currentValue = nodes.equipmentSelect.value;
-    var options = ['<option value="">Выберите оборудование</option>'];
+    var fragment = document.createDocumentFragment();
+
+    var placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.textContent = "Выберите оборудование";
+    fragment.appendChild(placeholder);
 
     state.equipment.forEach(function (item) {
-      options.push(
-        '<option value="' +
-          item.id +
-          '">' +
-          utils.escapeHtml(item.name) +
-          " • " +
-          utils.escapeHtml(item.inventory_no) +
-          " • " +
-          utils.formatCurrency(item.price_per_day) +
-          "/сутки" +
-          "</option>"
-      );
+      fragment.appendChild(buildEquipmentOption(item));
     });
 
-    nodes.equipmentSelect.innerHTML = options.join("");
+    nodes.equipmentSelect.replaceChildren(fragment);
     if (currentValue) {
       nodes.equipmentSelect.value = currentValue;
     }
@@ -61,7 +83,7 @@
 
   function renderClient() {
     if (!state.currentClient) {
-      nodes.clientCard.innerHTML = "";
+      nodes.clientCard.replaceChildren();
       nodes.clientEmpty.classList.remove("hidden");
       return;
     }
@@ -146,6 +168,42 @@
 
   function toggleRegistrationForm(show) {
     nodes.clientRegisterWrap.classList.toggle("hidden", !show);
+    if (show && nodes.registerFullName) {
+      nodes.registerFullName.focus();
+    }
+  }
+
+  function renderOrderResult() {
+    if (!state.createdOrder) {
+      nodes.resultBox.innerHTML = '<div class="muted-box">После оформления здесь появится номер заказа и ссылка на договор.</div>';
+      nodes.openContractButton.classList.add("hidden");
+      return;
+    }
+
+    nodes.resultBox.innerHTML =
+      '<div class="summary-grid">' +
+      '<div class="summary-tile"><div class="summary-label">Номер заказа</div><div class="summary-value">#' +
+      utils.escapeHtml(state.createdOrder.order_number) +
+      "</div></div>" +
+      '<div class="summary-tile"><div class="summary-label">Статус</div><div class="summary-value">' +
+      utils.escapeHtml(state.createdOrder.status) +
+      "</div></div>" +
+      '<div class="summary-tile"><div class="summary-label">Итоговая сумма</div><div class="summary-value">' +
+      utils.formatCurrency(state.createdOrder.total_cost) +
+      "</div></div>" +
+      '<div class="summary-tile"><div class="summary-label">Создан</div><div class="summary-value">' +
+      utils.formatDate(state.createdOrder.created_at) +
+      "</div></div>" +
+      "</div>";
+    nodes.openContractButton.classList.remove("hidden");
+  }
+
+  // === Handlers ===
+  async function loadEquipment() {
+    state.equipment = await fetchAvailableEquipment();
+    renderEquipmentOptions();
+    updateSelectedEquipment();
+    renderPreview();
   }
 
   async function handlePassportSearch(event) {
@@ -161,9 +219,7 @@
 
     try {
       utils.setButtonLoading(submitButton, true, "Поиск...");
-      state.currentClient = await utils.apiRequest(
-        "/api/v1/clients?passport=" + encodeURIComponent(passport)
-      );
+      state.currentClient = await findClientByPassport(passport);
       renderClient();
       toggleRegistrationForm(false);
       utils.showToast("Клиент найден", "success");
@@ -171,8 +227,8 @@
       if (error.status === 404) {
         state.currentClient = null;
         renderClient();
+        nodes.registerPassport.value = passport;
         toggleRegistrationForm(true);
-        document.getElementById("register-passport").value = passport;
         utils.showToast("Клиент не найден, можно зарегистрировать нового", "info");
       } else {
         utils.showToast(error.message || "Не удалось найти клиента", "error");
@@ -202,10 +258,7 @@
 
     try {
       utils.setButtonLoading(submitButton, true, "Сохранение...");
-      state.currentClient = await utils.apiRequest("/api/v1/clients", {
-        method: "POST",
-        body: payload,
-      });
+      state.currentClient = await registerClient(payload);
       renderClient();
       toggleRegistrationForm(false);
       form.reset();
@@ -240,55 +293,41 @@
       return;
     }
 
+    utils.setButtonLoading(submitButton, true, "Оформление...");
+
     try {
-      utils.setButtonLoading(submitButton, true, "Оформление...");
-      state.createdOrder = await utils.apiRequest("/api/v1/orders", {
-        method: "POST",
-        body: {
-          client_id: state.currentClient.id,
-          equipment_id: state.selectedEquipment.id,
-          rental_unit: rentalUnit,
-          rental_duration: rentalDuration,
-        },
+      state.createdOrder = await createOrder({
+        client_id: state.currentClient.id,
+        equipment_id: state.selectedEquipment.id,
+        rental_unit: rentalUnit,
+        rental_duration: rentalDuration,
       });
-      renderOrderResult();
+    } catch (error) {
+      utils.setButtonLoading(submitButton, false);
+      utils.showToast(error.message || "Не удалось оформить заказ", "error");
+      return;
+    }
+
+    renderOrderResult();
+    utils.showToast("Заказ оформлен", "success");
+    nodes.resultBox.scrollIntoView({ behavior: "smooth", block: "center" });
+
+    try {
       await loadEquipment();
       nodes.equipmentSelect.value = "";
       updateSelectedEquipment();
       renderPreview();
-      utils.showToast("Заказ оформлен", "success");
     } catch (error) {
-      utils.showToast(error.message || "Не удалось оформить заказ", "error");
+      utils.showToast(
+        error.message || "Список оборудования не обновился — перезагрузите страницу",
+        "info"
+      );
     } finally {
       utils.setButtonLoading(submitButton, false);
     }
   }
 
-  function renderOrderResult() {
-    if (!state.createdOrder) {
-      nodes.resultBox.innerHTML = '<div class="muted-box">После оформления здесь появится номер заказа и ссылка на договор.</div>';
-      nodes.openContractButton.classList.add("hidden");
-      return;
-    }
-
-    nodes.resultBox.innerHTML =
-      '<div class="summary-grid">' +
-      '<div class="summary-tile"><div class="summary-label">Номер заказа</div><div class="summary-value">#' +
-      state.createdOrder.order_number +
-      "</div></div>" +
-      '<div class="summary-tile"><div class="summary-label">Статус</div><div class="summary-value">' +
-      utils.escapeHtml(state.createdOrder.status) +
-      "</div></div>" +
-      '<div class="summary-tile"><div class="summary-label">Итоговая сумма</div><div class="summary-value">' +
-      utils.formatCurrency(state.createdOrder.total_cost) +
-      "</div></div>" +
-      '<div class="summary-tile"><div class="summary-label">Создан</div><div class="summary-value">' +
-      utils.formatDate(state.createdOrder.created_at) +
-      "</div></div>" +
-      "</div>";
-    nodes.openContractButton.classList.remove("hidden");
-  }
-
+  // === Init ===
   function bindEvents() {
     nodes.passportForm.addEventListener("submit", handlePassportSearch);
     nodes.clientRegisterForm.addEventListener("submit", handleClientRegister);

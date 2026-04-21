@@ -272,10 +272,9 @@ a {
   color: var(--success);
 }
 
-.status-rented,
-.status-returned {
-  background: rgba(180, 35, 24, 0.12);
-  color: var(--danger);
+.status-rented {
+  background: rgba(181, 71, 8, 0.12);
+  color: var(--warning);
 }
 
 .status-repair,
@@ -284,6 +283,7 @@ a {
   color: var(--warning);
 }
 
+.status-returned,
 .status-disposed {
   background: rgba(71, 84, 103, 0.12);
   color: #475467;

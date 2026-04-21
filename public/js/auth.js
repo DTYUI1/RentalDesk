@@ -3,6 +3,7 @@
   var setButtonLoading = window.AppUtils.setButtonLoading;
   var showToast = window.AppUtils.showToast;
 
+  // === API ===
   async function checkExistingSession() {
     try {
       await apiRequest("/api/v1/auth/me", { redirectOn401: false });
@@ -14,6 +15,7 @@
     }
   }
 
+  // === Handlers ===
   async function handleSubmit(event) {
     event.preventDefault();
 
@@ -46,6 +48,7 @@
     }
   }
 
+  // === Init ===
   function init() {
     checkExistingSession();
     var form = document.getElementById("login-form");

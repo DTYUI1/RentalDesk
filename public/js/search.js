@@ -1,5 +1,7 @@
 (function () {
   var utils = window.AppUtils;
+
+  // === State ===
   var state = {
     order: null,
     scannerTimer: null,
@@ -14,6 +16,7 @@
     nodes.result = document.getElementById("search-result");
   }
 
+  // === UI ===
   function renderOrder() {
     if (!state.order) {
       nodes.result.innerHTML = '<div class="muted-box">Введите номер заказа или сканируйте штрих-код, чтобы получить карточку заказа.</div>';
@@ -85,12 +88,14 @@
     }
   }
 
+  // === Handlers ===
   async function submitSearch() {
     var cleaned = utils.digitsOnly(nodes.input.value);
     nodes.input.value = cleaned;
 
     if (!cleaned) {
       utils.showToast("Введите номер заказа", "error");
+      nodes.input.focus();
       return;
     }
 
@@ -105,6 +110,8 @@
       state.order = null;
       nodes.result.innerHTML =
         '<div class="error-state">' + utils.escapeHtml(error.message || "Заказ не найден") + "</div>";
+      nodes.input.focus();
+      nodes.input.select();
     }
   }
 
@@ -154,6 +161,7 @@
     }
   }
 
+  // === Init ===
   function init() {
     cacheNodes();
     renderOrder();

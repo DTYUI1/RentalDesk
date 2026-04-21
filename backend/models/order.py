@@ -7,6 +7,7 @@ from sqlalchemy import (
     CheckConstraint,
     DateTime,
     ForeignKey,
+    Identity,
     Integer,
     Numeric,
     String,
@@ -37,7 +38,7 @@ class Order(Base):
         UUID(as_uuid=True), primary_key=True, server_default=func.gen_random_uuid()
     )
     order_number: Mapped[int] = mapped_column(
-        BigInteger, unique=True, autoincrement=True, nullable=False, index=True
+        BigInteger, Identity(start=1), unique=True, nullable=False, index=True
     )
     employee_id: Mapped[int] = mapped_column(
         Integer, ForeignKey("employees.id"), nullable=False, index=True

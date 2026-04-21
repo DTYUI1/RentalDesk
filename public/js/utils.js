@@ -80,6 +80,17 @@
     }, 3600);
   }
 
+  var ERROR_CODE_MESSAGES = {
+    client_exists: "Клиент с таким паспортом уже существует",
+  };
+
+  function formatValidationIssue(issue) {
+    var loc = Array.isArray(issue && issue.loc) ? issue.loc : [];
+    var field = loc.length ? loc[loc.length - 1] : null;
+    var msg = issue && typeof issue.msg === "string" ? issue.msg : "Некорректное значение";
+    return field ? field + ": " + msg : msg;
+  }
+
   function extractErrorMessage(payload, fallbackMessage) {
     if (!payload) {
       return fallbackMessage;
@@ -89,15 +100,16 @@
       return payload.detail;
     }
 
+    if (Array.isArray(payload.detail) && payload.detail.length) {
+      return payload.detail.map(formatValidationIssue).join("; ");
+    }
+
     if (payload.detail && typeof payload.detail.error === "string") {
-      if (payload.detail.error === "client_exists") {
-        return "Клиент с таким паспортом уже существует";
-      }
-      return payload.detail.error;
+      return ERROR_CODE_MESSAGES[payload.detail.error] || payload.detail.error;
     }
 
     if (typeof payload.error === "string") {
-      return payload.error;
+      return ERROR_CODE_MESSAGES[payload.error] || payload.error;
     }
 
     return fallbackMessage;
@@ -202,7 +214,8 @@
   }
 
   function buildContractUrl(orderNumber) {
-    return window.location.origin + "/api/v1/orders/" + orderNumber + "/contract";
+    var safeNumber = encodeURIComponent(String(orderNumber));
+    return new URL("/api/v1/orders/" + safeNumber + "/contract", window.location.origin).toString();
   }
 
   function openContract(orderNumber) {
