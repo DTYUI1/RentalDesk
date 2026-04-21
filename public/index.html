@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Оформить аренду | Rental Desk</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://code.iconify.design/3/3.1.1/iconify.min.js"></script>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <div id="app-header"></div>
+
+    <main class="app-shell">
+      <section class="page-hero">
+        <p class="hero-kicker">Новая аренда</p>
+        <h1 class="hero-title">Клиент, техника, срок, договор.</h1>
+        <p class="hero-description">
+          Основной кассовый поток: найти клиента по паспорту или зарегистрировать
+          нового, выбрать доступное оборудование, проверить расчёт и оформить заказ.
+        </p>
+      </section>
+
+      <section class="dashboard-grid two">
+        <article class="card-panel stack">
+          <div>
+            <h2 class="section-title">1. Клиент</h2>
+            <p class="section-caption">Поиск по номеру паспорта. Если клиента нет, форма регистрации раскроется ниже.</p>
+          </div>
+
+          <form id="passport-search-form" class="stack-sm">
+            <div>
+              <label class="field-label" for="passport-input">Номер паспорта</label>
+              <input class="input-shell" id="passport-input" type="text" placeholder="Например: 4510123456" required />
+            </div>
+            <button class="btn btn-secondary" type="submit">Найти клиента</button>
+          </form>
+
+          <div id="client-panel" class="stack-sm">
+            <div id="client-empty" class="muted-box">Клиент пока не выбран.</div>
+            <div id="client-card"></div>
+          </div>
+
+          <div id="client-register-wrap" class="hidden">
+            <div>
+              <h3 class="section-title" style="font-size: 18px">Регистрация нового клиента</h3>
+              <p class="section-caption">Сохраните карточку клиента и продолжайте оформление без перезагрузки.</p>
+            </div>
+
+            <form id="client-register-form" class="stack-sm">
+              <div>
+                <label class="field-label" for="register-passport">Паспорт</label>
+                <input class="input-shell" id="register-passport" name="passport_no" type="text" required />
+              </div>
+              <div>
+                <label class="field-label" for="register-full-name">ФИО</label>
+                <input class="input-shell" id="register-full-name" name="full_name" type="text" required />
+              </div>
+              <div>
+                <label class="field-label" for="register-phone">Телефон</label>
+                <input class="input-shell" id="register-phone" name="phone" type="text" />
+              </div>
+              <div>
+                <label class="field-label" for="register-address">Адрес</label>
+                <textarea class="textarea-shell" id="register-address" name="address"></textarea>
+              </div>
+              <button class="btn btn-primary" type="submit">Сохранить клиента</button>
+            </form>
+          </div>
+        </article>
+
+        <article class="card-panel stack">
+          <div>
+            <h2 class="section-title">2. Оборудование и расчёт</h2>
+            <p class="section-caption">В список попадают только позиции со статусом «в наличии».</p>
+          </div>
+
+          <form id="order-create-form" class="stack">
+            <div>
+              <label class="field-label" for="equipment-select">Оборудование</label>
+              <select class="select-shell" id="equipment-select"></select>
+            </div>
+
+            <div id="equipment-info" class="stack-sm">
+              <div class="muted-box">Выберите позицию из доступного оборудования.</div>
+            </div>
+
+            <div class="stack-sm">
+              <span class="field-label">Единица аренды</span>
+              <div class="chip-group">
+                <label class="chip-button is-active">
+                  <input type="radio" name="rental_unit" value="day" checked hidden />
+                  Сутки
+                </label>
+                <label class="chip-button">
+                  <input type="radio" name="rental_unit" value="hour" hidden />
+                  Часы
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <label class="field-label" for="rental-duration">Количество</label>
+              <input class="input-shell" id="rental-duration" type="number" min="1" step="1" placeholder="Введите срок аренды" />
+            </div>
+
+            <div id="cost-preview">
+              <div class="muted-box">Укажите оборудование и положительный срок аренды, чтобы увидеть расчёт.</div>
+            </div>
+
+            <button class="btn btn-primary" type="submit">Оформить заказ</button>
+          </form>
+        </article>
+      </section>
+
+      <section class="dashboard-grid two" style="margin-top: 20px">
+        <article class="card-panel stack">
+          <div>
+            <h2 class="section-title">3. Результат оформления</h2>
+            <p class="section-caption">После сохранения здесь появится номер заказа и итог с backend.</p>
+          </div>
+
+          <div id="order-result">
+            <div class="muted-box">После оформления здесь появится номер заказа и ссылка на договор.</div>
+          </div>
+
+          <button class="btn btn-secondary hidden" id="open-contract-button" type="button">Открыть договор</button>
+        </article>
+
+        <article class="card-panel stack">
+          <div>
+            <h2 class="section-title">Что проверять перед сохранением</h2>
+            <p class="section-caption">Фронт считает стоимость для preview, но окончательная сумма приходит только из сервера.</p>
+          </div>
+
+          <div class="info-card">
+            <div class="info-line"><span>Клиент</span><strong>Найден или зарегистрирован</strong></div>
+            <div class="info-line"><span>Оборудование</span><strong>Только из доступного списка</strong></div>
+            <div class="info-line"><span>Срок аренды</span><strong>Положительное целое число</strong></div>
+            <div class="info-line"><span>Договор</span><strong>Открывается серверным HTML</strong></div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <script src="/js/utils.js"></script>
+    <script src="/js/header-component.js"></script>
+    <script src="/js/header.js"></script>
+    <script src="/js/order-form.js"></script>
+    <script>
+      document.addEventListener("change", function (event) {
+        if (event.target.matches('input[name="rental_unit"]')) {
+          document.querySelectorAll(".chip-button").forEach(function (chip) {
+            chip.classList.toggle("is-active", chip.contains(event.target));
+          });
+        }
+      });
+    </script>
+  </body>
+</html>

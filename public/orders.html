@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Заказы | Rental Desk</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://code.iconify.design/3/3.1.1/iconify.min.js"></script>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <div id="app-header"></div>
+
+    <main class="app-shell">
+      <section class="page-hero">
+        <p class="hero-kicker">Лента заказов</p>
+        <h1 class="hero-title">Активные аренды и завершённые возвраты.</h1>
+        <p class="hero-description">
+          Страница под кассовый сценарий: быстро проверить заказ, открыть договор
+          и оформить возврат без полной перезагрузки интерфейса.
+        </p>
+      </section>
+
+      <section class="card-panel stack">
+        <div class="toolbar">
+          <div>
+            <h2 class="section-title">Список заказов</h2>
+            <p class="section-caption">Фронтенд использует новый безопасный список без паспортных данных.</p>
+          </div>
+          <div class="chip-group">
+            <button class="chip-button is-active" data-order-filter="active" type="button">Активные</button>
+            <button class="chip-button" data-order-filter="all" type="button">Все</button>
+          </div>
+        </div>
+
+        <div id="orders-list" class="order-list">
+          <div class="loading-state">Загружаем заказы</div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/js/utils.js"></script>
+    <script src="/js/header-component.js"></script>
+    <script src="/js/header.js"></script>
+    <script src="/js/orders.js"></script>
+  </body>
+</html>

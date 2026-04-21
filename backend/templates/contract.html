@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Договор аренды №{{ order_number }}</title>
+  <style>
+    body { font-family: Arial, sans-serif; font-size: 14px; color: #111; margin: 24px; }
+    h2 { margin-top: 0; }
+    .row { margin: 6px 0; }
+    .label { color: #555; }
+    .section { margin-top: 18px; }
+    table.items { border-collapse: collapse; width: 100%; margin-top: 8px; }
+    table.items th, table.items td { border: 1px solid #666; padding: 6px 10px; text-align: left; }
+    .signatures { margin-top: 32px; display: flex; justify-content: space-between; }
+    .sig { width: 45%; }
+    .sig .line { border-top: 1px solid #000; margin-top: 36px; }
+    .total { font-size: 16px; font-weight: bold; }
+    button.print-btn {
+      padding: 8px 14px;
+      background: #0d6efd;
+      color: white;
+      border: 0;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { margin: 12mm; font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="no-print" style="margin-bottom: 16px;">
+    <button class="print-btn" onclick="window.print()">Печать</button>
+  </div>
+
+  <h2>Договор аренды оборудования №{{ order_number }}</h2>
+  <div class="row"><span class="label">Дата оформления:</span> {{ created_at }}</div>
+  <div class="row"><span class="label">Сотрудник:</span> {{ employee_name }} (№ {{ employee_code }})</div>
+
+  <div class="section">
+    <h3>1. Сведения о клиенте (Арендатор)</h3>
+    <div class="row"><span class="label">ФИО:</span> {{ client_name }}</div>
+    <div class="row"><span class="label">Паспорт:</span> {{ client_passport }}</div>
+    <div class="row"><span class="label">Телефон:</span> {{ client_phone or "—" }}</div>
+    <div class="row"><span class="label">Адрес:</span> {{ client_address or "—" }}</div>
+  </div>
+
+  <div class="section">
+    <h3>2. Предмет аренды</h3>
+    <table class="items">
+      <thead>
+        <tr>
+          <th>Наименование</th>
+          <th>Инвентарный №</th>
+          <th>Срок</th>
+          <th>Цена за {{ rental_unit_human }}</th>
+          <th>Итого</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>{{ equipment_name }}</td>
+          <td>{{ inventory_no }}</td>
+          <td>{{ rental_duration }} {{ rental_unit_human }}</td>
+          <td>{{ "%.2f"|format(price_snapshot|float) }} руб.</td>
+          <td class="total">{{ "%.2f"|format(total_cost|float) }} руб.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <h3>3. Условия</h3>
+    <p>Арендатор обязуется вернуть оборудование в исправном состоянии по истечении срока аренды.
+    В случае повреждения или утраты оборудования Арендатор несёт материальную ответственность
+    в размере его полной стоимости. Стоимость аренды составляет
+    <strong>{{ "%.2f"|format(total_cost|float) }} руб.</strong> и оплачивается в момент выдачи оборудования.</p>
+  </div>
+
+  <div class="signatures">
+    <div class="sig">
+      <div>Арендодатель (сотрудник):</div>
+      <div class="line"></div>
+      <div>{{ employee_name }}</div>
+    </div>
+    <div class="sig">
+      <div>Арендатор:</div>
+      <div class="line"></div>
+      <div>{{ client_name }}</div>
+    </div>
+  </div>
+</body>
+</html>

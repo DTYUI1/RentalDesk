@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Поиск заказа | Rental Desk</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://code.iconify.design/3/3.1.1/iconify.min.js"></script>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <div id="app-header"></div>
+
+    <main class="app-shell">
+      <section class="page-hero">
+        <p class="hero-kicker">Поиск по номеру</p>
+        <h1 class="hero-title">Карточка заказа из ручного ввода или сканера.</h1>
+        <p class="hero-description">
+          Поле принимает только цифры. Сканер может завершать ввод клавишей Enter,
+          а быстрый burst-ввод также распознаётся и отправляется автоматически.
+        </p>
+      </section>
+
+      <section class="dashboard-grid two">
+        <article class="card-panel stack">
+          <div>
+            <h2 class="section-title">Найти заказ</h2>
+            <p class="section-caption">Поле находится в фокусе при открытии страницы.</p>
+          </div>
+
+          <form id="search-form" class="stack-sm">
+            <div>
+              <label class="field-label" for="search-order-number">Номер заказа</label>
+              <input
+                class="input-shell"
+                id="search-order-number"
+                type="text"
+                inputmode="numeric"
+                autocomplete="off"
+                placeholder="Например: 10001"
+              />
+            </div>
+            <button class="btn btn-primary" type="submit">Найти</button>
+          </form>
+        </article>
+
+        <article class="card-panel stack">
+          <div>
+            <h2 class="section-title">Результат</h2>
+            <p class="section-caption">После успешного поиска появятся данные клиента, техники и действия по заказу.</p>
+          </div>
+
+          <div id="search-result">
+            <div class="muted-box">Введите номер заказа или сканируйте штрих-код, чтобы получить карточку заказа.</div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <script src="/js/utils.js"></script>
+    <script src="/js/header-component.js"></script>
+    <script src="/js/header.js"></script>
+    <script src="/js/search.js"></script>
+  </body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Вход | Rental Desk</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://code.iconify.design/3/3.1.1/iconify.min.js"></script>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/auth.css" />
+  </head>
+  <body class="auth-page">
+    <main class="auth-layout">
+      <section class="auth-story">
+        <div>
+          <p class="hero-kicker" style="color: rgba(236, 253, 245, 0.9)">Рабочее место сотрудника</p>
+          <h1>Оформление аренды без лишних экранов.</h1>
+          <p>
+            MVP-интерфейс для пункта проката: вход в смену, быстрый поиск клиента,
+            расчёт стоимости, оформление заказа и возврат оборудования по номеру.
+          </p>
+        </div>
+
+        <div class="auth-highlights">
+          <div class="auth-highlight">
+            <strong>Сессия сотрудника</strong>
+            <div>Номер сотрудника берётся только из backend-сессии, без ручного ввода.</div>
+          </div>
+          <div class="auth-highlight">
+            <strong>Договор на сервере</strong>
+            <div>После оформления фронтенд только открывает готовую печатную HTML-версию договора.</div>
+          </div>
+          <div class="auth-highlight">
+            <strong>Поиск по штрих-коду</strong>
+            <div>Страница поиска работает и с клавиатурой, и со сканером, который отправляет быстрый ввод.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="auth-panel card-panel">
+        <p class="hero-kicker">Rental Desk</p>
+        <h2>Вход в систему</h2>
+        <p>Используйте учётные данные сотрудника. Для demo-режима обычно доступен `admin / admin123`.</p>
+
+        <form id="login-form" class="stack">
+          <div>
+            <label class="field-label" for="username">Логин</label>
+            <input class="input-shell" id="username" name="username" type="text" autocomplete="username" required />
+          </div>
+
+          <div>
+            <label class="field-label" for="password">Пароль</label>
+            <input class="input-shell" id="password" name="password" type="password" autocomplete="current-password" required />
+          </div>
+
+          <button class="btn btn-primary" type="submit">Открыть смену</button>
+        </form>
+      </section>
+    </main>
+
+    <script src="/js/utils.js"></script>
+    <script src="/js/auth.js"></script>
+  </body>
+</html>

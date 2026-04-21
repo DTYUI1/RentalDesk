@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Оборудование | Rental Desk</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://code.iconify.design/3/3.1.1/iconify.min.js"></script>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <div id="app-header"></div>
+
+    <main class="app-shell">
+      <section class="page-hero">
+        <p class="hero-kicker">Справочник техники</p>
+        <h1 class="hero-title">Все позиции в одном реестре.</h1>
+        <p class="hero-description">
+          Таблица показывает весь каталог оборудования с инвентарными номерами,
+          ценами и актуальным статусом. Справа можно сразу добавить новую позицию.
+        </p>
+      </section>
+
+      <section class="dashboard-grid two">
+        <article class="card-panel stack">
+          <div>
+            <h2 class="section-title">Каталог</h2>
+            <p class="section-caption">Статусы цветом отделяют доступную, сданную и недоступную технику.</p>
+          </div>
+
+          <div class="table-shell">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Название</th>
+                  <th>Инв. номер</th>
+                  <th>Цена / сутки</th>
+                  <th>Цена / час</th>
+                  <th>Статус</th>
+                  <th>Описание</th>
+                </tr>
+              </thead>
+              <tbody id="equipment-table-body">
+                <tr>
+                  <td colspan="6"><div class="loading-state">Загружаем оборудование</div></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="card-panel stack">
+          <div>
+            <h2 class="section-title">Новая позиция</h2>
+            <p class="section-caption">Создание доступно прямо из MVP, без отдельной админ-панели.</p>
+          </div>
+
+          <form id="equipment-create-form" class="stack">
+            <div>
+              <label class="field-label" for="equipment-name">Название</label>
+              <input class="input-shell" id="equipment-name" name="name" type="text" required />
+            </div>
+            <div>
+              <label class="field-label" for="equipment-inventory">Инвентарный номер</label>
+              <input class="input-shell" id="equipment-inventory" name="inventory_no" type="text" required />
+            </div>
+            <div>
+              <label class="field-label" for="equipment-day">Цена за сутки</label>
+              <input class="input-shell" id="equipment-day" name="price_per_day" type="number" min="0" step="0.01" required />
+            </div>
+            <div>
+              <label class="field-label" for="equipment-hour">Цена за час</label>
+              <input class="input-shell" id="equipment-hour" name="price_per_hour" type="number" min="0" step="0.01" required />
+            </div>
+            <div>
+              <label class="field-label" for="equipment-description">Описание</label>
+              <textarea class="textarea-shell" id="equipment-description" name="description"></textarea>
+            </div>
+            <button class="btn btn-primary" type="submit">Добавить в каталог</button>
+          </form>
+        </article>
+      </section>
+    </main>
+
+    <script src="/js/utils.js"></script>
+    <script src="/js/header-component.js"></script>
+    <script src="/js/header.js"></script>
+    <script src="/js/equipment.js"></script>
+  </body>
+</html>
