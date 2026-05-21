@@ -29,12 +29,25 @@ async def create_order(
 ):
     service = OrderService(db)
     try:
-        order = await service.create_order(data, employee_id=current_employee.id)
+        order, is_new = await service.create_order(
+            data, employee_id=current_employee.id
+        )
     except OrderError as exc:
         raise HTTPException(status_code=exc.http_status, detail=str(exc))
     except Exception as exc:
         logger.error(f"create_order failed: {exc}", employee_id=current_employee.id)
         raise HTTPException(status_code=500, detail="Внутренняя ошибка сервера")
+
+    # Идемпотентный ретрай по client_order_id: заказ уже существовал,
+    # оборудование не блокируем повторно, лог не дублируем.
+    if not is_new:
+        logger.info(
+            "order_idempotent_replay",
+            employee_id=current_employee.id,
+            order_number=order.order_number,
+            client_order_id=str(data.client_order_id),
+        )
+        return OrderResponse.model_validate(order)
 
     await LogService(db).record(
         employee_id=current_employee.id,
@@ -47,6 +60,7 @@ async def create_order(
             "rental_unit": data.rental_unit,
             "rental_duration": data.rental_duration,
             "total_cost": float(order.total_cost),
+            "new_status": order.status,
         },
         request_id=request.headers.get("x-request-id"),
     )
@@ -77,7 +91,11 @@ async def return_order(
         action="return",
         entity_type="order",
         entity_id=order.order_number,
-        details={"equipment_id": order.equipment_id},
+        details={
+            "equipment_id": order.equipment_id,
+            "old_status": "активен",
+            "new_status": order.status,
+        },
         request_id=request.headers.get("x-request-id"),
     )
     return OrderResponse.model_validate(order)
@@ -94,6 +112,7 @@ def _build_full(order, client, equipment, employee) -> OrderFull:
         price_snapshot=order.price_snapshot,
         total_cost=order.total_cost,
         status=order.status,
+        is_saved_to_db=order.is_saved_to_db,
         created_at=order.created_at,
         returned_at=order.returned_at,
         client_name=decrypt_field(client.full_name_enc),
@@ -114,6 +133,7 @@ def _build_list_item(order, client, equipment, employee) -> OrderListItem:
         rental_unit=order.rental_unit,
         rental_duration=order.rental_duration,
         total_cost=order.total_cost,
+        is_saved_to_db=order.is_saved_to_db,
         created_at=order.created_at,
         returned_at=order.returned_at,
         client_name=decrypt_field(client.full_name_enc),

@@ -64,7 +64,27 @@ class OrderService:
         )
         return int(next_number or 1)
 
-    async def create_order(self, data: OrderCreate, employee_id: int) -> Order:
+    async def create_order(
+        self, data: OrderCreate, employee_id: int
+    ) -> tuple[Order, bool]:
+        """
+        Создать заказ или вернуть уже существующий (идемпотентный ретрай).
+
+        Возвращает (order, is_new):
+          * is_new=True  — заказ только что создан, оборудование переведено в «сдана».
+          * is_new=False — найден заказ с тем же `client_order_id`,
+            оборудование НЕ трогали, action_log писать НЕ нужно.
+        """
+        # 1) Идемпотентность по client_order_id — самый первый чек, до любых
+        # блокировок оборудования и инкремента order_number.
+        if data.client_order_id is not None:
+            existing_result = await self.db.execute(
+                select(Order).where(Order.client_order_id == data.client_order_id)
+            )
+            existing_order = existing_result.scalar_one_or_none()
+            if existing_order is not None:
+                return existing_order, False
+
         try:
             client = await self.db.get(Client, data.client_id)
             if client is None:
@@ -99,6 +119,9 @@ class OrderService:
                 price_snapshot=price,
                 total_cost=total_cost,
                 status="активен",
+                # Флаг ставит сервер до commit: при rollback он откатится вместе с заказом.
+                is_saved_to_db=True,
+                client_order_id=data.client_order_id,
             )
             self.db.add(order)
 
@@ -109,7 +132,7 @@ class OrderService:
             raise
 
         await self.db.refresh(order)
-        return order
+        return order, True
 
     async def return_order(self, order_number: int) -> Order:
         try:

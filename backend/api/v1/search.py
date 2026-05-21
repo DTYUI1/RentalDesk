@@ -38,6 +38,7 @@ async def search_order_by_number(
         price_snapshot=order.price_snapshot,
         total_cost=order.total_cost,
         status=order.status,
+        is_saved_to_db=order.is_saved_to_db,
         created_at=order.created_at,
         returned_at=order.returned_at,
         client_name=decrypt_field(client.full_name_enc),

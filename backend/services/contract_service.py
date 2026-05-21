@@ -44,4 +44,5 @@ class ContractService:
             rental_duration=order.rental_duration,
             price_snapshot=order.price_snapshot,
             total_cost=order.total_cost,
+            is_saved_to_db=order.is_saved_to_db,
         )

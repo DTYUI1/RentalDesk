@@ -28,6 +28,12 @@
         ? '<button class="btn btn-danger" id="return-order-button">Оформить возврат</button>'
         : "";
 
+    // Кнопка договора показывается только когда сервер подтвердил сохранение в БД.
+    var contractButton =
+      state.order.is_saved_to_db === true
+        ? '<button class="btn btn-secondary" id="open-contract-search">Открыть договор</button>'
+        : "";
+
     nodes.result.innerHTML =
       '<article class="order-card">' +
       '<div class="order-topline">' +
@@ -68,7 +74,7 @@
       "</div></div>" +
       "</div>" +
       '<div class="split-actions">' +
-      '<button class="btn btn-secondary" id="open-contract-search">Открыть договор</button>' +
+      contractButton +
       returnButton +
       "</div>" +
       "</article>";

@@ -31,9 +31,13 @@
   </style>
 </head>
 <body>
+  {% if is_saved_to_db %}
   <div class="no-print" style="margin-bottom: 16px;">
     <button class="print-btn" onclick="window.print()">Печать</button>
   </div>
+  {% else %}
+  <div class="no-print" style="padding:8px;background:#fff3cd;border:1px solid #ffeeba">Договор ещё не подтверждён сервером. Печать недоступна.</div>
+  {% endif %}
 
   <h2>Договор аренды оборудования №{{ order_number }}</h2>
   <div class="row"><span class="label">Дата оформления:</span> {{ created_at }}</div>

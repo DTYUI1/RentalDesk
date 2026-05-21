@@ -85,12 +85,15 @@
     var actions = document.createElement("div");
     actions.className = "split-actions";
 
-    var contractButton = document.createElement("button");
-    contractButton.className = "btn btn-secondary";
-    contractButton.type = "button";
-    contractButton.dataset.openContract = String(order.order_number);
-    contractButton.textContent = "Открыть договор";
-    actions.appendChild(contractButton);
+    // Кнопка договора — только когда сервер подтвердил сохранение в БД.
+    if (order.is_saved_to_db === true) {
+      var contractButton = document.createElement("button");
+      contractButton.className = "btn btn-secondary";
+      contractButton.type = "button";
+      contractButton.dataset.openContract = String(order.order_number);
+      contractButton.textContent = "Открыть договор";
+      actions.appendChild(contractButton);
+    }
 
     if (order.status === "активен") {
       var returnButton = document.createElement("button");

@@ -21,5 +21,10 @@ async def get_contract(
     if result is None:
         raise HTTPException(status_code=404, detail="Заказ не найден")
     order, client, equipment, employee = result
+    if order.is_saved_to_db is False:
+        raise HTTPException(
+            status_code=409,
+            detail="Договор ещё не загружен в базу. Подключитесь к сети и повторите попытку.",
+        )
     html = ContractService().render(order, client, equipment, employee)
     return HTMLResponse(content=html, status_code=200)

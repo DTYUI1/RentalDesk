@@ -29,10 +29,38 @@ def _configure_logging() -> None:
 async def _init_models() -> None:
     # Для учебного MVP: автосоздание таблиц при первом запуске.
     # В production стоит использовать Alembic.
+    from sqlalchemy import text
+
     from models import ActionLog, Client, Employee, Equipment, Order, Session  # noqa: F401
 
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
+        # Идемпотентный апгрейд существующих БД: добавляем флаг и считаем
+        # исторические заказы подтверждёнными (иначе их договоры станут непечатаемыми).
+        await conn.execute(
+            text(
+                "ALTER TABLE orders "
+                "ADD COLUMN IF NOT EXISTS is_saved_to_db BOOLEAN NOT NULL DEFAULT FALSE"
+            )
+        )
+        await conn.execute(
+            text("UPDATE orders SET is_saved_to_db = TRUE WHERE is_saved_to_db = FALSE")
+        )
+        # Идемпотентный ключ заказа от фронта (офлайн-синхронизация).
+        # Партикулярный UNIQUE индекс: NULL у исторических заказов не конфликтует
+        # с обычным UNIQUE — потому фильтруем `WHERE client_order_id IS NOT NULL`.
+        await conn.execute(
+            text(
+                "ALTER TABLE orders "
+                "ADD COLUMN IF NOT EXISTS client_order_id UUID"
+            )
+        )
+        await conn.execute(
+            text(
+                "CREATE UNIQUE INDEX IF NOT EXISTS uq_orders_client_order_id "
+                "ON orders(client_order_id) WHERE client_order_id IS NOT NULL"
+            )
+        )
 
 
 async def _seed_demo_data() -> None:
