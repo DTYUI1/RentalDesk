@@ -542,7 +542,7 @@ select.select-shell[data-equipment-id] {
   display: flex;
   align-items: center;
   gap: 2px;
-  flex-wrap: wrap;
+  min-width: 0;
 }
 
 .nav-link {
@@ -720,21 +720,7 @@ select.select-shell[data-equipment-id] {
   border-color: rgba(226, 232, 240, 0.8);
 }
 
-@media (max-width: 768px) {
-  .app-shell {
-    padding: 18px 12px 36px;
-  }
-
-  .card-panel {
-    padding: 18px;
-    border-radius: 22px;
-  }
-
-  .topbar {
-    top: 0;
-    border-radius: 0 0 24px 24px;
-  }
-
+@media (max-width: 1024px) {
   /* Header: показать hamburger, скрыть nav и бейдж */
   .nav-hamburger {
     display: inline-flex;
@@ -796,5 +782,21 @@ select.select-shell[data-equipment-id] {
 
   .app-header-inner {
     gap: 8px;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-shell {
+    padding: 18px 12px 36px;
+  }
+
+  .card-panel {
+    padding: 18px;
+    border-radius: 22px;
+  }
+
+  .topbar {
+    top: 0;
+    border-radius: 0 0 24px 24px;
   }
 }
